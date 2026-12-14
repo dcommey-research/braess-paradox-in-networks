@@ -1,0 +1,9 @@
+{
+  "converged": 998,
+  "braessian": 715,
+  "aware_cap_strictly_below_baseline": 68,
+  "any_grid_cap_strictly_below_baseline": 196,
+  "any_grid_cap_strictly_below_baseline_pct": 27.412587412587413,
+  "mean_best_latency_reduction_pct": 2.4555391951919487,
+  "max_best_latency_reduction_pct": 13.321073616588011
+}

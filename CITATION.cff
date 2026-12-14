@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "Braess Effects and Gateway-Exposure Screening in Decentralized Security-Service Chain Routing"
+type: software
+authors:
+  - family-names: Commey
+    given-names: Daniel
+    orcid: "https://orcid.org/0000-0001-5759-918X"
+    affiliation: "Department of Computer Engineering and Computer Science, California State University, Long Beach"
+  - family-names: Mai
+    given-names: Bin
+    affiliation: "College of Business, Western Carolina University"
+repository-code: "https://github.com/dcommey-research/braess-paradox-in-networks"

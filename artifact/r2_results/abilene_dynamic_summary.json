@@ -1,0 +1,62 @@
+{
+  "hours": 168,
+  "nominal_cap": 0.25,
+  "nominal_penalty": 0.01686797425065191,
+  "robust_115_cap": 0.15,
+  "robust_135_cap": 0.0,
+  "max_rel_gap": 9.999996646449999e-06,
+  "policies": {
+    "naive": {
+      "violations": 168,
+      "violation_pct": 100.0,
+      "mean_penalty_pct": 17.546269046406245,
+      "p95_penalty_pct": 24.224766206830612,
+      "max_penalty_pct": 24.6439175539135,
+      "mean_share": 0.7743384974035618
+    },
+    "static_nominal": {
+      "violations": 78,
+      "violation_pct": 46.42857142857143,
+      "mean_penalty_pct": 1.368549427778432,
+      "p95_penalty_pct": 6.652899439277991,
+      "max_penalty_pct": 8.34992097729424,
+      "mean_share": 0.2497949511815758
+    },
+    "robust_115": {
+      "violations": 38,
+      "violation_pct": 22.61904761904762,
+      "mean_penalty_pct": 0.23023178854095191,
+      "p95_penalty_pct": 3.262658411949847,
+      "max_penalty_pct": 5.16503768998373,
+      "mean_share": 0.1499993565242634
+    },
+    "robust_135": {
+      "violations": 0,
+      "violation_pct": 0.0,
+      "mean_penalty_pct": 0.0,
+      "p95_penalty_pct": 0.0,
+      "max_penalty_pct": 0.0,
+      "mean_share": 0.0
+    },
+    "dynamic_5pct": {
+      "violations": 0,
+      "violation_pct": 0.0,
+      "mean_penalty_pct": 0.003576827439758915,
+      "p95_penalty_pct": 1.4395701379933263,
+      "max_penalty_pct": 1.6588041821917496,
+      "mean_share": 0.2550595238095238,
+      "rescreens": 165,
+      "mean_rescreen_ms": 344.8422724357277
+    },
+    "dynamic_10pct": {
+      "violations": 0,
+      "violation_pct": 0.0,
+      "mean_penalty_pct": -0.4959360324410294,
+      "p95_penalty_pct": 1.1097748716862985,
+      "max_penalty_pct": 1.7623968352847623,
+      "mean_share": 0.21190476190476187,
+      "rescreens": 133,
+      "mean_rescreen_ms": 362.23336466136425
+    }
+  }
+}

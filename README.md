@@ -1,27 +1,39 @@
 # Braess Effects and Gateway-Exposure Screening in Decentralized Security-Service Chain Routing
 
-Experiment code and retained results for the routing-game analysis, gateway-exposure screening, fixed-placement load-aware comparison, and packet-level emulation.
+This repository contains the experiment code, unit tests, and retained results for the routing-game analysis, gateway-exposure screening, load-aware comparator, dynamic demand evaluations, and packet-level emulation.
 
 ## Contents
 
-- `artifact/`: analytical solvers, comparator implementations, pinned dependencies, tests, experiment drivers, and numerical results.
-- `emulation/`: Docker/Mininet testbed, calibration and policy protocols, configuration manifests, run audits, and numerical summaries.
+- `artifact/`: analytical solvers, security-weighted and scenario-based screening modules (`r2_extensions.py`), experiment drivers (`run_revision_checks.py`, `run_published_comparison.py`, `run_r2_experiments.py`), unit tests (`tests/`), and retained CSV and JSON results (`original_results/`, `revision_results/`, `r2_results/`).
+- `emulation/`: Docker and Mininet testbed, calibration and policy protocols, configuration manifests, packet-trace deviation script (`analyze_r2_deviations.py`), and retained summaries (`results/`, `r2_deviation_analysis.json`, `r2_deviation_analysis.csv`).
 - `literature/comparator-mapping.md`: mapping and restrictions of the fixed-placement LBCD-Heu comparison.
-- `BUILD.md`: reproduction commands.
+- `BUILD.md`: full reproduction commands.
 
-## Code and data
+## Code and Data
 
-Release [`tnsm-artifact-2026-09-29`](https://github.com/dcommey/braess-paradox-in-networks/releases/tag/tnsm-artifact-2026-09-29) includes the complete reproducibility archive with packet/stage traces, calibration data, seeds, resource counters, and per-file SHA-256 hashes. Code and compact results are tracked here; large traces are supplied with the same release. See `BUILD.md` for extraction and reproduction commands.
+Release [`tnsm-artifact-2026-09-29`](https://github.com/dcommey-research/braess-paradox-in-networks/releases/tag/tnsm-artifact-2026-09-29) provides the large packet traces, stage traces, calibration data, and SHA-256 hashes. This repository tracks all scripts, tests, and compact numerical results.
 
-Packet evaluation covers timed single-server processing with indivisible and splittable tenant routing and a processor-bound cryptographic workload at high and conservative loads. Retained data include resource-limited runs and their audits.
+## Quick Verification
 
-## Quick check
+1. Create a Python virtual environment.
+2. Install the pinned requirements.
+3. Run all unit tests in `artifact/tests/`.
 
 ```sh
-python3.12 -m venv .venv
+python3 -m venv .venv
 .venv/bin/pip install -r artifact/requirements-revision.txt
 cd artifact
-../.venv/bin/python -m unittest discover -s tests
+../.venv/bin/python -m unittest discover -s tests -v
 ```
 
-The top-level analytical interface is preserved. The complete paper experiment workflow is documented in `BUILD.md`.
+To regenerate the dynamic demand, security-preference, and bisection results, run:
+
+```sh
+.venv/bin/python artifact/run_r2_experiments.py
+```
+
+To regenerate the packet-trace deviation analysis after extracting the `braessian-split-001` packet traces from the release archive into `emulation/results/`, run:
+
+```sh
+.venv/bin/python emulation/analyze_r2_deviations.py
+```
