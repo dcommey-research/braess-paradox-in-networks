@@ -204,6 +204,10 @@ def screen_robust_dual_constraint(
 
     if baseline_cache is not None:
         baselines = list(baseline_cache)
+        if len(baselines) != len(expanded_models):
+            raise ValueError(
+                f"baseline_cache length ({len(baselines)}) != expanded_models ({len(expanded_models)})"
+            )
     else:
         baselines = []
         for bm in baseline_models:
@@ -232,8 +236,11 @@ def screen_robust_dual_constraint(
             losses.append(loss)
             shares.append(float(out["gateway_share"]))
             costs.append(float(out["average_cost"]))
-            if pen > tau + 1e-9 or (
-                max_attack_loss is not None and loss > max_attack_loss + 1e-9
+            if (
+                not b_res.converged
+                or not res.converged
+                or pen > tau + 1e-9
+                or (max_attack_loss is not None and loss > max_attack_loss + 1e-9)
             ):
                 return {
                     "cap": kappa,
