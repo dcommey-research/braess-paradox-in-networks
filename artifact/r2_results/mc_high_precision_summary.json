@@ -1,0 +1,48 @@
+{
+  "instances": 1000,
+  "braessian": 641,
+  "threshold": 0.001,
+  "prevalence_pct": 64.1,
+  "prevalence_ci95_pct": [
+    61.07804510612619,
+    67.01404030458117
+  ],
+  "positive_cap": 438,
+  "positive_cap_pct": 68.33073322932917,
+  "positive_cap_zero_flow": 0,
+  "zero_cap": 203,
+  "zero_cap_pct": 31.669266770670827,
+  "cap_counts": {
+    "0": 203,
+    "0.1": 92,
+    "0.15": 93,
+    "0.25": 58,
+    "0.35": 56,
+    "0.5": 54,
+    "0.75": 37,
+    "1": 48
+  },
+  "mean_cap": 0.24960998439937598,
+  "median_cap": 0.15,
+  "mean_share": 0.1712702955416953,
+  "median_share": 0.1,
+  "mean_reduction_pp": 8.691312625778872,
+  "selected_cap_below_baseline": 66,
+  "any_partial_cap_below_baseline": 181,
+  "any_partial_cap_below_baseline_pct": 28.237129485179405,
+  "mean_best_reduction_pct": 2.6574040603898985,
+  "max_best_reduction_pct": 13.319493328131763,
+  "penalties_within_0.05_to_0.2_pct": 4,
+  "cap_matches_frank_wolfe": 638,
+  "mean_runtime_ms_all": 99.25595270551275,
+  "mean_runtime_ms_braessian": 125.6186390428567,
+  "mean_solves_all": 3.985,
+  "mean_solves_braessian": 5.656786271450858,
+  "braessian_by_threshold": {
+    "1e-06": 645,
+    "0.0001": 644,
+    "0.001": 641,
+    "0.005": 633
+  },
+  "max_rel_gap": 9.99872116429792e-10
+}

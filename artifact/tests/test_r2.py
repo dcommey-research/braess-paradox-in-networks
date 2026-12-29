@@ -11,6 +11,7 @@ REPO_ART = R2_ART
 sys.path.insert(0, str(R2_ART))
 sys.path.insert(0, str(REPO_ART))
 
+from mc_high_precision import ExactModel
 from r2_extensions import (
     closed_form_demand_kink,
     closed_form_security_braess,
@@ -139,6 +140,21 @@ class TestR2Extensions(unittest.TestCase):
         robust = screen_robust_dual_constraint(bms, ems, tau=0.02)
         self.assertLess(robust["selected_cap"], 0.25)
         self.assertLessEqual(robust["worst_penalty"], 0.02 + 1e-6)
+
+    def test_exact_solver_matches_closed_form_and_frank_wolfe(self) -> None:
+        c, alpha, eps = 1.5, 1.0, 0.959
+        exact = ExactModel(_two_chain_model(c, alpha, eps))
+        s_eq = 2 * (c - eps) / alpha - 1
+        for kappa in (1.0, 0.05):
+            share = min(kappa, s_eq)
+            expected = c + alpha / 2 + share * (eps - c + alpha) + alpha * share**2 / 2
+            cost, got, gap = exact.solve(kappa)
+            self.assertAlmostEqual(got, share, places=6)
+            self.assertAlmostEqual(cost, expected, places=6)
+            self.assertLessEqual(gap, 1e-9)
+        model = build_topology_sfc_model(nsfnet(), include_gateway=True)
+        fw = solve_multicommodity_equilibrium(model, _gateway_caps(model, 0.25), tolerance=1e-6)
+        self.assertAlmostEqual(ExactModel(model).solve(0.25)[0], fw.average_cost, places=3)
 
     def test_net_security_utility(self) -> None:
         u = net_security_utility(0.25, 0.252, 0.090, delta_sigma=1.0, weight_a=0.5)

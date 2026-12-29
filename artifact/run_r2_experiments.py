@@ -25,6 +25,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(R2_ART))
 sys.path.insert(0, str(REPO_ART))
 
+import mc_high_precision
 from r2_extensions import (
     COARSE_GRID,
     net_security_utility,
@@ -113,79 +114,10 @@ def run_2a_security_preference() -> list[dict[str, object]]:
 
 def run_2b_interior_and_pareto() -> dict[str, object]:
     """2B: Interior-regime latency gain, MC audit, dual-constraint Pareto, and risk invariance."""
-    # 1) Monte Carlo interior-improvement check across all 715 Braessian instances
-    mc_csv = REPO_ART / "original_results/monte_carlo_instances.csv"
-    with mc_csv.open() as f:
-        mc_rows = list(csv.DictReader(f))
-    converged = [
-        r for r in mc_rows
-        if all(r[k] == "True" for k in ("baseline_converged", "naive_converged", "aware_converged"))
-    ]
-    braess = [r for r in converged if r["paradox"] == "True"]
-    aware_neg = [r for r in braess if float(r["aware_penalty"]) < -1e-6]
-
-    # Reconstruct exact MC RNG sequence so per-request demand vectors match seed 20260711
-    rng = Random(20260711)
+    # 1) Monte Carlo statistics from the high-precision re-solve of all 1,000 instances
     topos = all_topologies()
-    mc_demands_by_id: dict[int, tuple[float, ...]] = {}
-    for idx in range(1000):
-        topo = topos[idx % len(topos)]
-        req_cnt = rng.randint(4, min(30, max(8, len(topo.nodes))))
-        dems = tuple(rng.uniform(0.45, 1.8) for _ in range(req_cnt))
-        # consume the exact 11 remaining RNG calls in robustness.py
-        for _ in range(6):
-            rng.uniform(0, 1)
-        rng.randrange(max(1, len(topo.central_nodes())))
-        rng.randrange(max(1, len(topo.central_nodes())))
-        for _ in range(4):
-            rng.uniform(0, 1)
-        mc_demands_by_id[idx] = dems
-
-    topo_map = {t.name: t for t in topos}
-    interior_improvers = 0
-    best_improv_pcts: list[float] = []
-    for r in braess:
-        iid = int(r["instance"])
-        dems = mc_demands_by_id[iid]
-        assert abs(sum(dems) - float(r["total_demand"])) < 1e-6
-        topo = topo_map[r["topology"]]
-        params = dict(
-            request_count=int(r["requests"]),
-            demands=dems,
-            gateway_delay=float(r["gateway_delay"]),
-            gateway_slope=float(r["gateway_slope"]),
-            gateway_capacity_factor=float(r["gateway_capacity_factor"]),
-            shared_slope_factor=float(r["shared_slope_factor"]),
-            gateway_risk=float(r["gateway_risk"]),
-            gateway_exposure=float(r["gateway_exposure"]),
-            gateway_site_index=int(r["gateway_site_index"]),
-            vnf_site_offset=int(r["vnf_site_offset"]),
-            distributed_delay=float(r["distributed_delay"]),
-            link_delay_factor=float(r["link_delay_factor"]),
-            link_slope_factor=float(r["link_slope_factor"]),
-            link_capacity_factor=float(r["link_capacity_factor"]),
-        )
-        bm = build_topology_sfc_model(topo, include_gateway=False, **params)
-        em = build_topology_sfc_model(topo, include_gateway=True, **params)
-        b_res = solve_multicommodity_equilibrium(bm, tolerance=2e-5)
-        best_p = 0.0
-        for g in (0.10, 0.15, 0.25, 0.35, 0.50, 0.75):
-            c_res = solve_multicommodity_equilibrium(em, _gateway_caps(em, g), tolerance=2e-5)
-            best_p = min(best_p, paradox_penalty(b_res, c_res))
-        if best_p < -1e-6:
-            interior_improvers += 1
-            best_improv_pcts.append(-100.0 * best_p)
-
-    mc_audit = {
-        "converged": len(converged),
-        "braessian": len(braess),
-        "aware_cap_strictly_below_baseline": len(aware_neg),
-        "any_grid_cap_strictly_below_baseline": interior_improvers,
-        "any_grid_cap_strictly_below_baseline_pct": 100.0 * interior_improvers / len(braess),
-        "mean_best_latency_reduction_pct": sum(best_improv_pcts) / len(best_improv_pcts) if best_improv_pcts else 0.0,
-        "max_best_latency_reduction_pct": max(best_improv_pcts) if best_improv_pcts else 0.0,
-    }
-    (OUT / "mc_interior_audit.json").write_text(json.dumps(mc_audit, indent=2) + "\n")
+    mc_high_precision.main()
+    mc_audit = json.loads((OUT / "mc_high_precision_summary.json").read_text())
 
     # 2) Interior-regime topology comparison (distributed_delay = 1.25 -> eps=0.04 < c-alpha=0.25)
     interior_rows: list[dict[str, object]] = []
@@ -690,7 +622,7 @@ def main() -> None:
     if args.only in ("all", "2b"):
         print("=== Running 2B: Interior regime, MC audit, Dual Pareto, Risk invariance ===")
         r2b = run_2b_interior_and_pareto()
-        print("  MC interior audit:", json.dumps(r2b["mc_audit"]))
+        print("  Monte Carlo summary:", json.dumps(r2b["mc_audit"]))
 
     if args.only in ("all", "2c"):
         print("=== Running 2C: Coarse vs Bisection vs Fine grid ===")

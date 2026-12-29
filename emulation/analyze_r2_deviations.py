@@ -185,7 +185,7 @@ def main() -> None:
         r"\begin{table}[t]",
         r"\centering\color{blue}\scriptsize",
         r"\renewcommand{\arraystretch}{0.90}",
-        r"\caption{Deviation decomposition in the splittable packet experiment (five seeds per cell; caps 0.5 and 1 shown). At cap 0.25, reverse-update rate is 3--6\% and Stage~$A$ sojourn stays within 0.1--0.5~ms of $W(\bar{\lambda}_A)$ across both modes and windows. Share-cond.\ gives the static calibrated model at measured gateway share $g_{\mathrm{meas}}$; Rev.\ is the fraction of tenant updates where gateway cost exceeds $1.05\times$ the cheapest distributed chain; $W(\bar{\lambda}_A)$ and $\mathbb{E}[W]$ compare mean-rate and 1-s bin-averaged Stage~$A$ sojourn (bin rates clipped at $0.99\mu$) with measured sojourn $S_A$ and service time $s_A$ (ms).}",
+        r"\caption{Model and trace diagnostics in the splittable packet experiment (five seeds per cell; caps 0.5 and 1 shown). At cap 0.25, reverse-update rate is 3--6\% and Stage~$A$ sojourn stays within 0.1--0.5~ms of $W(\bar{\lambda}_A)$ across both modes and windows. Share-cond.\ gives the static calibrated model at measured gateway share $g_{\mathrm{meas}}$; Rev.\ is the fraction of tenant updates where gateway cost exceeds $1.05\times$ the cheapest distributed chain; $W(\bar{\lambda}_A)$ and $\mathbb{E}[W]$ compare mean-rate and 1-s bin-averaged Stage~$A$ sojourn (bin rates clipped at $0.99\mu$) with measured sojourn $S_A$ and service time $s_A$ (ms).}",
         r"\label{tab:emulation-deviations}",
         r"\setlength{\tabcolsep}{2.2pt}",
         r"\begin{tabular}{llrrrrrrr}",
